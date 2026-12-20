@@ -1,0 +1,345 @@
+:root {
+  --bg: #F4F4F0;
+  --fg: #111111;
+  --border: #D4D4D0;
+  --border-strong: #111111;
+  --accent: #FF3B00;
+  --muted: #5A5A56;
+  --font-sans: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', 'IBM Plex Mono', monospace;
+}
+
+[data-theme='dark'] {
+  --bg: #111111;
+  --fg: #F4F4F0;
+  --border: #2C2C2A;
+  --border-strong: #F4F4F0;
+  --accent: #FF3B00;
+  --muted: #9A9A94;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border-radius: 0px !important;
+  box-shadow: none !important;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  background-color: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+.app-shell {
+  display: grid;
+  grid-template-rows: 56px 1fr 36px;
+  height: 100vh;
+  width: 100vw;
+  border: 1px solid var(--border-strong);
+}
+
+/* HEADER */
+.top-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  border-bottom: 1px solid var(--border-strong);
+}
+
+.brand-title {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+}
+
+.header-meta {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.admin-badge {
+  padding: 4px 8px;
+  border: 1px solid var(--border-strong);
+  font-weight: 700;
+}
+
+.admin-badge.granted {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.theme-btn {
+  background: transparent;
+  color: var(--fg);
+  border: 1px solid var(--border);
+  padding: 4px 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  text-transform: uppercase;
+}
+
+.theme-btn:hover {
+  border-color: var(--border-strong);
+}
+
+/* BODY GRID */
+.main-grid {
+  display: grid;
+  grid-template-columns: 230px 1fr;
+  overflow: hidden;
+}
+
+/* LEFT NAV */
+.side-nav {
+  border-right: 1px solid var(--border-strong);
+  display: flex;
+  flex-direction: column;
+  padding: 20px 0;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  padding: 14px 24px;
+  text-align: left;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  cursor: pointer;
+  text-transform: uppercase;
+}
+
+.nav-item:first-child {
+  border-top: 1px solid var(--border);
+}
+
+.nav-item:hover {
+  color: var(--fg);
+}
+
+.nav-item.active {
+  color: var(--fg);
+  font-weight: 700;
+  border-left: 4px solid var(--accent);
+  padding-left: 20px;
+}
+
+/* CONTENT AREA */
+.content-area {
+  padding: 28px 36px;
+  overflow-y: auto;
+}
+
+.section-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border-strong);
+  margin-bottom: 24px;
+}
+
+.section-kicker {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.section-title {
+  font-size: 36px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+/* OVERVIEW SPECS GRID */
+.specs-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  border-top: 1px solid var(--border);
+  border-left: 1px solid var(--border);
+  margin-bottom: 28px;
+}
+
+.spec-cell {
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 20px;
+}
+
+.spec-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.spec-value {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  word-break: break-word;
+}
+
+/* PRIMARY & ACTION BUTTONS */
+.btn-accent {
+  background-color: var(--accent);
+  color: #F4F4F0;
+  border: 1px solid var(--accent);
+  padding: 14px 24px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.btn-accent:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--fg);
+  border: 1px solid var(--border-strong);
+  padding: 10px 16px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.btn-outline:hover {
+  background: var(--fg);
+  color: var(--bg);
+}
+
+.btn-outline.active-choice {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* TWEAK TABLE */
+.tweak-list {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--border);
+}
+
+.tweak-row {
+  display: grid;
+  grid-template-columns: 64px 1fr auto;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.tweak-index {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.tweak-name {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin-bottom: 4px;
+}
+
+.tweak-desc {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* SHARP GEOMETRIC TOGGLE */
+.swiss-toggle {
+  width: 48px;
+  height: 24px;
+  border: 1px solid var(--border-strong);
+  background: transparent;
+  position: relative;
+  cursor: pointer;
+  padding: 0;
+}
+
+.swiss-toggle-knob {
+  width: 18px;
+  height: 18px;
+  background: var(--fg);
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  transition: transform 0.12s linear;
+}
+
+.swiss-toggle.on {
+  border-color: var(--accent);
+}
+
+.swiss-toggle.on .swiss-toggle-knob {
+  background: var(--accent);
+  transform: translateX(24px);
+}
+
+.action-group {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* FOOTER CONSOLE */
+.footer-console {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  border-top: 1px solid var(--border-strong);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.console-prefix {
+  color: var(--accent);
+  font-weight: 700;
+  margin-right: 10px;
+}
