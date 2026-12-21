@@ -1,6 +1,11 @@
 # Techels (Open Source / Free Edition)
 
-Aplikasi desktop utilitas sistem berbasis Tauri + React + TypeScript.
+Aplikasi utilitas sistem berbasis Tauri + React + TypeScript untuk Windows & Android.
+
+## Download
+Unduh installer terbaru melalui **[GitHub Releases](https://github.com/farishelmipermana-spec/techels-open-source/releases/latest)**:
+- **Windows (`.msi` / `.exe`)**: Tersedia di halaman Releases atau build terbaru di [Actions: Windows](https://github.com/farishelmipermana-spec/techels-open-source/actions/workflows/release.yml)
+- **Android (`.apk`)**: Tersedia di halaman Releases atau build terbaru di [Actions: Android](https://github.com/farishelmipermana-spec/techels-open-source/actions/workflows/release-android.yml)
 
 ## Fitur Free Tier
 - **Overview**: Melihat informasi spesifikasi sistem dan status perangkat.
