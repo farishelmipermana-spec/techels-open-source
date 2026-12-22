@@ -1,4 +1,4 @@
-# Techels (Open Source / Free Edition)
+# Techels (Open Source / Free Edition) 
 
 Aplikasi utilitas sistem berbasis Tauri + React + TypeScript untuk Windows & Android.
 
