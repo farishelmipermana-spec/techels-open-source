@@ -1,4 +1,4 @@
-# Techels (Open Source / Free Edition) 
+# Techels (Open Source / Free Edition)
 
 Aplikasi utilitas sistem berbasis Tauri + React + TypeScript untuk Windows & Android.
 
@@ -8,7 +8,7 @@ Unduh installer terbaru melalui **[GitHub Releases](https://github.com/farishelm
 - **Android (`.apk`)**: Tersedia di halaman Releases atau build terbaru di [Actions: Android](https://github.com/farishelmipermana-spec/techels-open-source/actions/workflows/release-android.yml)
 
 ## Fitur Free Tier
-- **Overview**: Melihat informasi spesifikasi sistem dan status perangkat.
+- **Overview**: Melihat informasi spesifikasi sistem dan realtime-telemetry.
 - **Aktivasi Offline**: Mode Free Tier dapat langsung digunakan tanpa koneksi server.
 
 ## Upgrade ke PRO (Full Features)
