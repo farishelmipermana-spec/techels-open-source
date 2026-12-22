@@ -12,6 +12,7 @@ dist-ssr/
 
 # Tauri / Rust
 src-tauri/target/
+src-tauri/src/
 
 # Environment variables
 .env
