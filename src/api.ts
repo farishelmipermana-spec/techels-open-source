@@ -98,7 +98,14 @@ export async function callBackend<T>(
   fallback?: T
 ): Promise<T> {
   if (isTauri()) {
-    return invoke<T>(command, args);
+    try {
+      return await invoke<T>(command, args);
+    } catch (err) {
+      if (fallback !== undefined) {
+        return fallback;
+      }
+      throw err;
+    }
   }
   if (command === 'activate_license') {
     const token = typeof args?.token === 'string' ? args.token.trim() : '';

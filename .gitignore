@@ -13,6 +13,11 @@ dist-ssr/
 # Tauri / Rust
 src-tauri/target/
 src-tauri/src/
+src-tauri/tauri.conf.json
+src-tauri/Cargo.toml
+src-tauri/Cargo.lock
+src-tauri/app.manifest
+src-tauri/icons/
 
 # Environment variables
 .env
@@ -40,3 +45,7 @@ pnpm-debug.log*
 # OS
 .DS_Store
 Thumbs.db
+
+# Local scripts / tokens
+generate token/
+TWEAKS_GUIDE.md
