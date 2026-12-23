@@ -193,9 +193,11 @@ export default function App() {
                 <button
                   className="btn-accent"
                   disabled={busy}
-                  onClick={() => runAction('execute_quick_boost')}
+                  onClick={() =>
+                    isPro ? runAction('execute_quick_boost') : setShowLicenseModal(true)
+                  }
                 >
-                  EXECUTE QUICK BOOST
+                  {isPro ? 'EXECUTE QUICK BOOST' : 'EXECUTE QUICK BOOST [PRO]'}
                 </button>
               </div>
 
@@ -435,9 +437,9 @@ export default function App() {
                 <div className="tweak-row">
                   <div className="tweak-index">05.1</div>
                   <div>
-                    <div className="tweak-name">Export Registry Backup (.reg)</div>
+                    <div className="tweak-name">Export Validated Tweak Snapshot (.json)</div>
                     <div className="tweak-desc">
-                      Saves current GameConfigStore keys to Desktop\techels_backup.reg.
+                      Saves an integrity-checked backup of tweak states to %LOCALAPPDATA%\Techels\backups.
                     </div>
                   </div>
                   <button
@@ -445,23 +447,23 @@ export default function App() {
                     disabled={busy}
                     onClick={() => runAction('export_reg_backup')}
                   >
-                    EXPORT .REG
+                    EXPORT BACKUP
                   </button>
                 </div>
                 <div className="tweak-row">
                   <div className="tweak-index">05.2</div>
                   <div>
-                    <div className="tweak-name">Import Registry Backup (.reg)</div>
+                    <div className="tweak-name">Import Validated Tweak Snapshot (.json)</div>
                     <div className="tweak-desc">
-                      Restores keys from Desktop\techels_backup.reg.
+                      Verifies SHA-256 checksum and restores allowlisted tweak settings safely.
                     </div>
                   </div>
                   <button
                     className="btn-outline"
                     disabled={busy}
-                    onClick={() => runAction('import_reg_backup')}
+                    onClick={() => runAction('import_reg_backup', undefined, refreshState)}
                   >
-                    IMPORT .REG
+                    IMPORT BACKUP
                   </button>
                 </div>
                 <div className="tweak-row">
@@ -562,12 +564,12 @@ export default function App() {
 
             {!license.licensed ? (
               <div>
-                <div style={{ marginBottom: '4px', fontSize: '12px' }}>SIGNED LICENSE TOKEN:</div>
+                <div style={{ marginBottom: '4px', fontSize: '12px' }}>LICENSE KEY / SIGNED TOKEN:</div>
                 <textarea
                   rows={3}
                   value={tokenInput}
                   onChange={(e) => setTokenInput(e.target.value)}
-                  placeholder="Paste Ed25519 signed license token..."
+                  placeholder="Paste Ed25519 signed token or Supabase PRO license key..."
                   style={{
                     width: '100%',
                     padding: '8px',
@@ -621,7 +623,7 @@ export default function App() {
                 <a
                   href="https://wa.me/6283131531052"
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   style={{ color: 'inherit', fontWeight: 'bold' }}
                 >
                   083131531052

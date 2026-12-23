@@ -5,8 +5,8 @@
   --border-strong: #111111;
   --accent: #FF3B00;
   --muted: #5A5A56;
-  --font-sans: 'Inter', 'Helvetica Neue', Arial, sans-serif;
-  --font-mono: 'JetBrains Mono', 'IBM Plex Mono', monospace;
+  --font-sans: 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Cascadia Mono', 'Consolas', 'Liberation Mono', monospace;
 }
 
 [data-theme='dark'] {

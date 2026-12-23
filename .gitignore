@@ -1,30 +1,88 @@
-# Dependencies
-node_modules/
-
-# Build outputs
-dist/
-dist-ssr/
-*.local
-
-# Vite & TypeScript
-.vite/
-*.tsbuildinfo
-
-# Tauri / Rust
-src-tauri/target/
-src-tauri/src/
-src-tauri/tauri.conf.json
-src-tauri/Cargo.toml
-src-tauri/Cargo.lock
-src-tauri/app.manifest
-src-tauri/icons/
-
-# Environment variables
+# ==========================================
+# 1. ENVIRONMENT & SECRETS (KRUSIAL)
+# ==========================================
 .env
 .env.*
+*.env
 !.env.example
 
-# Logs
+# ==========================================
+# 2. PRIVATE KEYS, CODE SIGNING & KEYGEN (SANGAT KRUSIAL)
+# ==========================================
+generate token/
+token-generator/
+keygen/
+*.pem
+*.key
+*.pfx
+*.p12
+*.der
+*.cer
+*.crt
+*.sig
+*private*key*
+
+# Tauri Updater Signing Keys
+.tauri/
+tauri.key*
+
+# Android Signing Keystore & Local SDK Paths
+*.jks
+*.keystore
+keystore.properties
+key.properties
+local.properties
+src-tauri/gen/android/key.properties
+src-tauri/gen/android/local.properties
+
+# ==========================================
+# 3. DEPENDENCIES & FRONTEND BUILD
+# ==========================================
+node_modules/
+dist/
+dist-ssr/
+.vite/
+*.tsbuildinfo
+*.local
+
+# ==========================================
+# 4. TAURI / RUST / MOBILE BUILD ARTIFACTS
+# ==========================================
+src-tauri/target/
+src-tauri/WixTools/
+src-tauri/nsis/
+src-tauri/gen/android/.gradle/
+src-tauri/gen/android/**/build/
+src-tauri/gen/apple/build/
+src-tauri/gen/apple/Pods/
+
+# Installer & Binary Outputs
+*.exe
+*.msi
+*.apk
+*.aab
+*.dmg
+*.AppImage
+*.deb
+
+# ==========================================
+# 5. SUPABASE LOCAL & RUNTIME DATA
+# ==========================================
+supabase/.temp/
+supabase/.branches/
+dump*.sql
+seed_local.sql
+license.dat
+clock.dat
+device_id.dat
+*.reg
+techels_backup*.json
+
+# ==========================================
+# 6. INTERNAL DOCS, GITHUB ACTIONS, LOGS, IDE & OS
+# ==========================================
+.github/
+TWEAKS_GUIDE.md
 logs/
 *.log
 npm-debug.log*
@@ -32,7 +90,6 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 
-# Editor & IDE
 .vscode/*
 !.vscode/extensions.json
 .idea/
@@ -42,10 +99,6 @@ pnpm-debug.log*
 *.sln
 *.sw?
 
-# OS
 .DS_Store
 Thumbs.db
-
-# Local scripts / tokens
-generate token/
-TWEAKS_GUIDE.md
+Desktop.ini
